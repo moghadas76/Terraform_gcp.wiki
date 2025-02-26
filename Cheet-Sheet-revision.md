@@ -1017,6 +1017,164 @@ az dms project create --name myProject --resource-group myResourceGroup --servic
 az dms task create --name myTask --project-name myProject --resource-group myResourceGroup --service-name myDMS --source-connection-json file://source.json --target-connection-json file://target.json --database-options-json file://options.json
 ```
 
+## Messaging & Event Streaming
+
+Here's the Messaging & Event Streaming section for the cloud CLI cheatsheet:
+
+## Messaging and Event Streaming
+
+### AWS SQS
+
+**Create queue:**
+```bash
+aws sqs create-queue --queue-name myQueue
+aws sqs create-queue --queue-name myFifoQueue.fifo --attributes FifoQueue=true,ContentBasedDeduplication=true
+```
+
+**Send message:**
+```bash
+aws sqs send-message --queue-url https://sqs.region.amazonaws.com/123456789012/myQueue --message-body "Hello World"
+```
+
+**Receive message:**
+```bash
+aws sqs receive-message --queue-url https://sqs.region.amazonaws.com/123456789012/myQueue
+```
+
+**Delete message:**
+```bash
+aws sqs delete-message --queue-url https://sqs.region.amazonaws.com/123456789012/myQueue --receipt-handle AQEB...
+```
+
+**Delete queue:**
+```bash
+aws sqs delete-queue --queue-url https://sqs.region.amazonaws.com/123456789012/myQueue
+```
+
+### AWS SNS
+
+**Create topic:**
+```bash
+aws sns create-topic --name myTopic
+```
+
+**Subscribe to topic:**
+```bash
+aws sns subscribe --topic-arn arn:aws:sns:region:123456789012:myTopic --protocol email --notification-endpoint user@example.com
+```
+
+**Publish to topic:**
+```bash
+aws sns publish --topic-arn arn:aws:sns:region:123456789012:myTopic --message "Hello World"
+```
+
+**List subscriptions:**
+```bash
+aws sns list-subscriptions-by-topic --topic-arn arn:aws:sns:region:123456789012:myTopic
+```
+
+**Delete topic:**
+```bash
+aws sns delete-topic --topic-arn arn:aws:sns:region:123456789012:myTopic
+```
+
+### AWS Kinesis
+
+**Create data stream:**
+```bash
+aws kinesis create-stream --stream-name myStream --shard-count 1
+```
+
+**Put record:**
+```bash
+aws kinesis put-record --stream-name myStream --partition-key 123 --data "Hello World"
+```
+
+**Get records:**
+```bash
+aws kinesis get-shard-iterator --stream-name myStream --shard-id shardId-000000000000 --shard-iterator-type TRIM_HORIZON
+aws kinesis get-records --shard-iterator AAA...
+```
+
+**Create delivery stream (Kinesis Firehose):**
+```bash
+aws firehose create-delivery-stream --delivery-stream-name myDeliveryStream --s3-destination-configuration RoleARN=arn:aws:iam::123456789012:role/firehose-role,BucketARN=arn:aws:s3:::my-bucket,Prefix=logs/
+```
+
+### AWS EventBridge (CloudWatch Events)
+
+**Create rule:**
+```bash
+aws events put-rule --name myRule --schedule-expression "rate(5 minutes)"
+```
+
+**Add target:**
+```bash
+aws events put-targets --rule myRule --targets "Id"="1","Arn"="arn:aws:lambda:region:123456789012:function:myFunction"
+```
+
+### Azure Service Bus
+
+**Create namespace:**
+```bash
+az servicebus namespace create --name myNamespace --resource-group myResourceGroup --location eastus --sku Standard
+```
+
+**Create queue:**
+```bash
+az servicebus queue create --name myQueue --namespace-name myNamespace --resource-group myResourceGroup
+```
+
+**Create topic:**
+```bash
+az servicebus topic create --name myTopic --namespace-name myNamespace --resource-group myResourceGroup
+```
+
+**Create subscription:**
+```bash
+az servicebus topic subscription create --name mySubscription --topic-name myTopic --namespace-name myNamespace --resource-group myResourceGroup
+```
+
+**Get connection string:**
+```bash
+az servicebus namespace authorization-rule keys list --name RootManageSharedAccessKey --namespace-name myNamespace --resource-group myResourceGroup
+```
+
+### Azure Event Hub
+
+**Create namespace:**
+```bash
+az eventhubs namespace create --name myNamespace --resource-group myResourceGroup --location eastus --sku Standard
+```
+
+**Create event hub:**
+```bash
+az eventhubs eventhub create --name myEventHub --namespace-name myNamespace --resource-group myResourceGroup --partition-count 2
+```
+
+**Create consumer group:**
+```bash
+az eventhubs eventhub consumer-group create --eventhub-name myEventHub --namespace-name myNamespace --resource-group myResourceGroup --name myConsumerGroup
+```
+
+**Get connection string:**
+```bash
+az eventhubs namespace authorization-rule keys list --name RootManageSharedAccessKey --namespace-name myNamespace --resource-group myResourceGroup
+```
+
+### Azure Event Grid
+
+**Create topic:**
+```bash
+az eventgrid topic create --name myTopic --resource-group myResourceGroup --location eastus
+```
+
+**Create subscription:**
+```bash
+az eventgrid event-subscription create --name mySubscription --source-resource-id /subscriptions/subscription-id/resourceGroups/myResourceGroup/providers/Microsoft.EventGrid/topics/myTopic --endpoint https://webhook.example.com
+```
+
+
 ## Monitoring and Logging
 
 ### AWS CloudWatch

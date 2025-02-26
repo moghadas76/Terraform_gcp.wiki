@@ -1053,6 +1053,84 @@ aws logs create-log-group --log-group-name my-log-group
 
 **Create log stream:**
 ```bash
+aws logs create-log-stream --log-group-name my-log-group --log-stream-name my-log-stream
+```
+
+**Put log events:**
+```bash
+aws logs put-log-events --log-group-name my-log-group --log-stream-name my-log-stream --log-events timestamp=1619712000000,message="This is a log message"
+```
+
+**Create subscription filter:**
+```bash
+aws logs put-subscription-filter --log-group-name my-log-group --filter-name my-filter --filter-pattern "ERROR" --destination-arn arn:aws:lambda:region:account-id:function:my-function
+```
+
+**Create metric filter:**
+```bash
+aws logs put-metric-filter --log-group-name my-log-group --filter-name my-filter --filter-pattern "ERROR" --metric-transformations metricName=ErrorCount,metricNamespace=MyApp,metricValue=1
+```
+
+### AWS X-Ray
+
+**Create sampling rule:**
+```bash
+aws xray create-sampling-rule --sampling-rule file://sampling-rule.json
+```
+
+**Get traces:**
+```bash
+aws xray batch-get-traces --trace-ids 1-58406520-a006649127e371903a2de979
+```
+
+### Azure Monitor
+
+**Create metric alert:**
+```bash
+az monitor metrics alert create --name cpu-alert --resource-group myResourceGroup --scopes /subscriptions/sub-id/resourceGroups/myResourceGroup/providers/Microsoft.Compute/virtualMachines/myVM --condition "avg Percentage CPU > 70" --window-size 5m --evaluation-frequency 1m
+```
+
+**List alerts:**
+```bash
+az monitor metrics alert list --resource-group myResourceGroup
+```
+
+**Create action group:**
+```bash
+az monitor action-group create --name myActionGroup --resource-group myResourceGroup --short-name myGroup --email-receiver name=admin email=admin@example.com
+```
+
+**Create log analytics workspace:**
+```bash
+az monitor log-analytics workspace create --resource-group myResourceGroup --workspace-name myWorkspace
+```
+
+**List log analytics workspaces:**
+```bash
+az monitor log-analytics workspace list
+```
+
+**Run log analytics query:**
+```bash
+az monitor log-analytics query --workspace myWorkspace --analytics-query "Heartbeat | summarize count() by Computer | sort by count_ desc"
+```
+
+**Create diagnostic setting:**
+```bash
+az monitor diagnostic-settings create --name myDiagnosticSetting --resource /subscriptions/sub-id/resourceGroups/myResourceGroup/providers/Microsoft.Compute/virtualMachines/myVM --workspace myWorkspace --logs "[{\"category\":\"VMProtectionAlerts\",\"enabled\":true}]" --metrics "[{\"category\":\"AllMetrics\",\"enabled\":true}]"
+```
+
+### Azure Application Insights
+
+**Create application insights:**
+```bash
+az monitor app-insights component create --app myAppInsights --location eastus --resource-group myResourceGroup --application-type web
+```
+
+**Get application insights key:**
+```bash
+az monitor app-insights component show --app myAppInsights --resource-group myResourceGroup --query instrumentationKey
+```
 
 ## Common Commands and Concerns
 
